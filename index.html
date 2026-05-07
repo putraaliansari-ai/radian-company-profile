@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fashion Store Premium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="loader"><div class="spinner"></div></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+<h2>🛍 Fashion</h2>
+<button onclick="showPage('home')">Beranda</button>
+<button onclick="showPage('shop')">Koleksi</button>
+<button onclick="showPage('gallery')">Galeri</button>
+<button onclick="showPage('about')">Tentang</button>
+<button onclick="showPage('contact')">Kontak</button>
+</div>
+
+<header>
+<div class="logo">🛍 Fashion Store</div>
+
+<nav>
+<button onclick="showPage('home')">Beranda</button>
+<button onclick="showPage('shop')">Koleksi</button>
+<button onclick="showPage('gallery')">Galeri</button>
+<button onclick="showPage('about')">Tentang</button>
+<button onclick="showPage('contact')">Kontak</button>
+</nav>
+
+<div class="header-right">
+    <div class="profile-box" onclick="toggleProfile()">
+  👤
+</div>
+
+<div id="profileMenu">
+  <h3>Profil Saya</h3>
+
+  <input type="text" id="username" placeholder="Nama">
+
+  <input type="text" id="bio" placeholder="Bio">
+
+  <button onclick="saveProfile()">
+    Simpan
+  </button>
+</div>
+<button onclick="darkMode()">🌙</button>
+<button onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+<button onclick="toggleSidebar()">☰</button>
+</div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="hero glass">
+<h1>🔥 Fashion Premium</h1>
+<p>Streetwear • Sneakers • Outfit Modern</p>
+<button onclick="showPage('shop')">Belanja Sekarang</button>
+</div>
+
+<div class="slider">
+<img id="slide">
+</div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page">
+<h2>Koleksi Produk</h2>
+<input id="search" placeholder="Cari produk..." onkeyup="searchProduct()">
+<div id="products" class="product-grid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="page">
+<h2>Galeri</h2>
+<div id="galleryGrid" class="gallery-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+<div class="glass">
+<h2>Tentang</h2>
+<p>menyediakan koleksi lengkap, mulai dari kemeja, kaos, celana, jaket, hingga aksesoris.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+<div class="glass">
+<h2>Kontak</h2>
+<input placeholder="Nama">
+<input placeholder="Email">
+<textarea placeholder="Pesan"></textarea>
+<button onclick="toast('Pesan terkirim')">Kirim</button>
+</div>
+</section>
+
+<!-- CART -->
+<div id="cart">
+<h2>Keranjang</h2>
+<div id="cartItems"></div>
+<h3>Total: Rp <span id="total">0</span></h3>
+
+<button onclick="checkout()">Checkout</button>
+<button onclick="closeCart()" class="cancel-btn">Batal</button>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+<span onclick="closeImg()">×</span>
+<img id="modalImg">
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
